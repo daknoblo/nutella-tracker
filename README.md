@@ -112,6 +112,9 @@ cd tools/screenshots && npm ci && npx playwright install chromium
 node capture.mjs --dist ../../dist      # screenshots into dist/assets/screenshots
 ```
 
+The screenshot tooling's `.npmrc` pins the public npm registry so local installs
+and Dependabot updates do not depend on private package feeds.
+
 The list of screenshots lives in [`internal/site/shots.go`](internal/site/shots.go)
 and is the single source of truth for both the capture run and the gallery.
 

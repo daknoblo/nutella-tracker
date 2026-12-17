@@ -69,10 +69,10 @@ func mockService(t *testing.T, reject func(body map[string]any) string) (*httpte
 		w.Header().Set("Content-Type", "application/json")
 		if msg := reject(body); msg != "" {
 			w.WriteHeader(http.StatusBadRequest)
-			fmt.Fprintf(w, `{"error":{"message":%q}}`, msg)
+			_, _ = fmt.Fprintf(w, `{"error":{"message":%q}}`, msg)
 			return
 		}
-		fmt.Fprint(w, `{"choices":[{"message":{"content":"{\"grams\": 970}"}}]}`)
+		_, _ = fmt.Fprint(w, `{"choices":[{"message":{"content":"{\"grams\": 970}"}}]}`)
 	}))
 	t.Cleanup(srv.Close)
 	return srv, &calls

@@ -54,7 +54,7 @@ Configuration via environment variables:
 | `AZURE_VISION_ENDPOINT`    | –                      | Foundry / Azure OpenAI endpoint (photo recognition)  |
 | `AZURE_VISION_KEY`         | –                      | Secret / API key (via env only, never in the JSON)   |
 | `AZURE_VISION_MODEL`       | –                      | Deployment / model name (e.g. `gpt-4o`)              |
-| `AZURE_VISION_API_VERSION` | `2024-08-01-preview`   | API version of the vision endpoint                   |
+| `AZURE_VISION_API_VERSION` | `2025-04-01-preview`   | API version of the vision endpoint                   |
 
 ## Photo recognition (optional)
 
@@ -71,7 +71,10 @@ weigh-in form, where you can check it before saving.
 ### Setting it up in Microsoft Foundry
 
 1. In Microsoft Foundry / Azure OpenAI, create a **vision capable model**
-   (e.g. `gpt-4o` or `gpt-4o-mini`) as a **deployment**.
+   (e.g. `gpt-4o`, `gpt-4o-mini` or a reasoning model such as `gpt-6.3-astra`)
+   as a **deployment**. Reasoning models (GPT-5.x, GPT-6.x, o-series) are
+   supported: the backend sends `max_completion_tokens` and omits the
+   temperature, and retries without any parameter the service rejects.
 2. Take these three values from the portal:
    - **Endpoint URL** → `AZURE_VISION_ENDPOINT`
      (form: `https://<resource>.openai.azure.com`)

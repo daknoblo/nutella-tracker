@@ -17,7 +17,7 @@ services:
       AZURE_VISION_ENDPOINT: "${AZURE_VISION_ENDPOINT:-}"
       AZURE_VISION_KEY: "${AZURE_VISION_KEY:-}"
       AZURE_VISION_MODEL: "${AZURE_VISION_MODEL:-}"
-      AZURE_VISION_API_VERSION: "${AZURE_VISION_API_VERSION:-2024-08-01-preview}"
+      AZURE_VISION_API_VERSION: "${AZURE_VISION_API_VERSION:-2025-04-01-preview}"
     volumes:
       # JSON-Datenspeicher persistent halten (überlebt Container-Neustart).
       # Variante A (empfohlen): von Docker verwaltetes Named Volume.

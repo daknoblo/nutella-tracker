@@ -142,7 +142,10 @@ template.
 [CI](.github/workflows/ci.yml) checks formatting, vet, lint, vulnerabilities,
 tests and the build. [Release](.github/workflows/release.yml) publishes a signed
 multi-arch Docker image to GHCR (`ghcr.io/<owner>/nutella-tracker`) on pushes to
-`main`/`develop` and on tags, and uploads the scan results.
+`main`/`develop` and on tags, and uploads the scan results. Image tags:
+`:latest` and `:stable` always point to the newest `main` build, `:X.Y.Z` /
+`:X.Y` are fixed releases (from `v*` tags), `:dev` is the `develop` branch and
+`:sha-<short>` pins a single commit.
 [Pages](.github/workflows/pages.yml) rebuilds the project page, the demo and the
 screenshots on every push to `main`.
 

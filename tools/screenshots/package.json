@@ -11,6 +11,6 @@
     "chart.js": "^4.6.3",
     "chartjs-adapter-date-fns": "^3.0.0",
     "date-fns": "^4.1.0",
-    "playwright": "^1.65.2"
+    "playwright": "^1.66.1"
   }
 }
